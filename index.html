@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexBank — Secure Net Banking</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════ LOGIN PAGE ═══════════════ -->
+<div id="loginPage" class="page active">
+  <div class="login-grid">
+    <div class="login-brand">
+      <div class="brand-logo">
+        <div class="brand-logo-icon">N</div>
+        <div class="brand-logo-text">Nex<span>Bank</span></div>
+      </div>
+      <div class="brand-headline">
+        Your financial life,<br><em>beautifully</em><br>managed.
+      </div>
+      <p class="brand-sub">Experience next-generation internet banking with real-time transactions, instant transfers, bill payments, and complete account control.</p>
+      <div class="brand-features">
+        <div class="brand-feat">
+          <div class="brand-feat-icon">🔒</div>
+          <span>256-bit SSL encryption &amp; two-factor authentication</span>
+        </div>
+        <div class="brand-feat">
+          <div class="brand-feat-icon">⚡</div>
+          <span>Instant IMPS/NEFT/RTGS fund transfers 24×7</span>
+        </div>
+        <div class="brand-feat">
+          <div class="brand-feat-icon">📊</div>
+          <span>Smart spending analytics &amp; account statements</span>
+        </div>
+        <div class="brand-feat">
+          <div class="brand-feat-icon">💳</div>
+          <span>Manage cards, loans, FDs &amp; insurance online</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-card">
+        <div class="login-card-title">Welcome back</div>
+        <div class="login-card-sub">Sign in to your NexBank account</div>
+
+        <div class="form-group">
+          <label class="form-label">Customer ID</label>
+          <input type="text" id="custId" class="form-input mono" placeholder="e.g. NB0001234567" maxlength="14">
+          <div class="error-msg" id="idError">Please enter your Customer ID</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Internet Banking Password</label>
+          <div class="input-row">
+            <input type="password" id="custPass" class="form-input" placeholder="Enter your password" style="padding-right:44px">
+            <span class="input-eye" id="eyeToggle" onclick="toggleEye()">👁</span>
+          </div>
+          <div class="error-msg" id="passError">Please enter your password</div>
+        </div>
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe"> Remember my Customer ID
+          </label>
+          <a href="#" class="form-link">Forgot Password?</a>
+        </div>
+        <button class="btn-login" onclick="doLogin()">Secure Sign In →</button>
+        <div class="login-divider"><span>or sign in with</span></div>
+        <div class="login-alt-btns">
+          <button class="btn-alt" onclick="doLogin()">📱 OTP Login</button>
+          <button class="btn-alt" onclick="doLogin()">🪪 Aadhaar Login</button>
+        </div>
+        <div class="secure-badge">
+          <div class="secure-dot"></div>
+          Secured by NexBank SSL &nbsp;·&nbsp; RBI Regulated
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<div id="dashPage" class="page">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-logo">
+        <div class="topbar-logo-icon">N</div>
+        <div class="topbar-logo-text">Nex<span>Bank</span></div>
+      </div>
+      <nav class="topbar-nav">
+        <div class="nav-item active" onclick="showSection('overview', this)">🏠 Overview</div>
+        <div class="nav-item" onclick="showSection('transfer', this)">↗ Transfer</div>
+        <div class="nav-item" onclick="showSection('bills', this)">🧾 Bills</div>
+        <div class="nav-item" onclick="showSection('statement', this)">📄 Statement</div>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-bell" onclick="showToast('You have 3 new notifications', 'success')">
+        🔔 <div class="notif-dot"></div>
+      </div>
+      <div class="topbar-user">
+        <div class="user-avatar" id="userAvatarTop">RK</div>
+        <span class="user-name" id="userNameTop">Rahul Kumar</span>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">Accounts</div>
+      <div class="sidebar-item active" onclick="showSidebar('overview', this)">
+        <span class="sidebar-icon">🏠</span> Dashboard
+      </div>
+      <div class="sidebar-item" onclick="showSidebar('statement', this)">
+        <span class="sidebar-icon">📄</span> My Statement
+      </div>
+      <div class="sidebar-item" onclick="showSidebar('cards', this)">
+        <span class="sidebar-icon">💳</span> My Cards
+      </div>
+
+      <div class="sidebar-section">Transactions</div>
+      <div class="sidebar-item" onclick="showSidebar('transfer', this)">
+        <span class="sidebar-icon">↗</span> Fund Transfer
+      </div>
+      <div class="sidebar-item" onclick="showSidebar('bills', this)">
+        <span class="sidebar-icon">🧾</span> Bill Payment <span class="sidebar-badge">3</span>
+      </div>
+      <div class="sidebar-item" onclick="showSidebar('recharge', this)">
+        <span class="sidebar-icon">📱</span> Recharge
+      </div>
+
+      <div class="sidebar-section">Products</div>
+      <div class="sidebar-item" onclick="showSidebar('loans', this)">
+        <span class="sidebar-icon">🏦</span> Loans
+      </div>
+      <div class="sidebar-item" onclick="showSidebar('fd', this)">
+        <span class="sidebar-icon">📈</span> Fixed Deposits
+      </div>
+      <div class="sidebar-item" onclick="showSidebar('insurance', this)">
+        <span class="sidebar-icon">🛡</span> Insurance
+      </div>
+
+      <div class="sidebar-section">Settings</div>
+      <div class="sidebar-item" onclick="showSidebar('profile', this)">
+        <span class="sidebar-icon">👤</span> My Profile
+      </div>
+      <div class="sidebar-item" onclick="showSidebar('security', this)">
+        <span class="sidebar-icon">🔒</span> Security
+      </div>
+    </aside>
+
+    <main class="dash-main">
+
+      <!-- OVERVIEW -->
+      <section id="sec-overview" class="dash-section active">
+        <div class="welcome-banner">
+          <div class="wb-left">
+            <div class="wb-greeting">Good morning,</div>
+            <div class="wb-name" id="wbName">Rahul Kumar</div>
+            <div class="wb-date" id="wbDate">Sunday, 3 May 2026</div>
+          </div>
+          <div class="wb-right">
+            <div class="wb-balance-label">Total Available Balance</div>
+            <div class="wb-balance">₹2,84,350.00</div>
+            <div class="wb-account">Savings: •••• •••• 4782</div>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label"><span class="stat-label-icon">💰</span> Monthly Income</div>
+            <div class="stat-value">₹75,000</div>
+            <div class="stat-change stat-up">▲ 5.2% vs last month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span class="stat-label-icon">💸</span> Monthly Spend</div>
+            <div class="stat-value">₹32,180</div>
+            <div class="stat-change stat-down">▼ 8.1% vs last month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span class="stat-label-icon">📊</span> Total Savings</div>
+            <div class="stat-value">₹1,42,820</div>
+            <div class="stat-change stat-up">▲ 12.4% this year</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span class="stat-label-icon">🎯</span> Credit Score</div>
+            <div class="stat-value">798</div>
+            <div class="stat-change stat-up">▲ Excellent</div>
+          </div>
+        </div>
+
+        <div class="dash-two-col">
+          <div class="card">
+            <div class="card-title">
+              Recent Transactions
+              <span class="card-title-link" onclick="showSidebar('statement', null)">View all →</span>
+            </div>
+            <div class="txn-list">
+              <div class="txn-item">
+                <div class="txn-icon credit">💼</div>
+                <div class="txn-details"><div class="txn-name">Salary Credit — Infosys Ltd</div><div class="txn-date">2 May 2026 · NEFT</div></div>
+                <div class="txn-amount credit">+₹75,000</div>
+              </div>
+              <div class="txn-item">
+                <div class="txn-icon debit">🛒</div>
+                <div class="txn-details"><div class="txn-name">Amazon India Purchase</div><div class="txn-date">1 May 2026 · Debit Card</div></div>
+                <div class="txn-amount debit">−₹3,499</div>
+              </div>
+              <div class="txn-item">
+                <div class="txn-icon transfer">↗</div>
+                <div class="txn-details"><div class="txn-name">Fund Transfer to Priya Sharma</div><div class="txn-date">30 Apr 2026 · IMPS</div></div>
+                <div class="txn-amount debit">−₹10,000</div>
+              </div>
+              <div class="txn-item">
+                <div class="txn-icon debit">⚡</div>
+                <div class="txn-details"><div class="txn-name">BESCOM Electricity Bill</div><div class="txn-date">28 Apr 2026 · Net Banking</div></div>
+                <div class="txn-amount debit">−₹1,820</div>
+              </div>
+              <div class="txn-item">
+                <div class="txn-icon credit">🔄</div>
+                <div class="txn-details"><div class="txn-name">FD Interest Credit</div><div class="txn-date">25 Apr 2026 · Auto</div></div>
+                <div class="txn-amount credit">+₹2,350</div>
+              </div>
+              <div class="txn-item">
+                <div class="txn-icon debit">🍕</div>
+                <div class="txn-details"><div class="txn-name">Swiggy Food Delivery</div><div class="txn-date">24 Apr 2026 · UPI</div></div>
+                <div class="txn-amount debit">−₹485</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="card">
+              <div class="card-title">Quick Actions</div>
+              <div class="quick-actions">
+                <div class="qa-btn" onclick="showSidebar('transfer', null)">
+                  <span class="qa-icon">↗</span>
+                  <span class="qa-text">Send Money</span>
+                </div>
+                <div class="qa-btn" onclick="showSidebar('bills', null)">
+                  <span class="qa-icon">🧾</span>
+                  <span class="qa-text">Pay Bills</span>
+                </div>
+                <div class="qa-btn" onclick="showSidebar('recharge', null)">
+                  <span class="qa-icon">📱</span>
+                  <span class="qa-text">Recharge</span>
+                </div>
+                <div class="qa-btn" onclick="showSidebar('fd', null)">
+                  <span class="qa-icon">📈</span>
+                  <span class="qa-text">Open FD</span>
+                </div>
+                <div class="qa-btn" onclick="showSidebar('cards', null)">
+                  <span class="qa-icon">💳</span>
+                  <span class="qa-text">My Cards</span>
+                </div>
+                <div class="qa-btn" onclick="showSidebar('loans', null)">
+                  <span class="qa-icon">🏦</span>
+                  <span class="qa-text">Apply Loan</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Linked Accounts</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--bg);border-radius:10px;">
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:var(--navy);">Savings Account</div>
+                    <div style="font-size:12px;color:var(--muted);font-family:var(--font-mono);">•••• 4782</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:14px;font-weight:600;color:var(--text);">₹2,84,350</div>
+                    <div style="font-size:11px;color:var(--green);">● Active</div>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--bg);border-radius:10px;">
+                  <div>
+                    <div style="font-size:13px;font-weight:600;color:var(--navy);">Current Account</div>
+                    <div style="font-size:12px;color:var(--muted);font-family:var(--font-mono);">•••• 9134</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:14px;font-weight:600;color:var(--text);">₹58,200</div>
+                    <div style="font-size:11px;color:var(--green);">● Active</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FUND TRANSFER -->
+      <section id="sec-transfer" class="dash-section">
+        <div class="section-heading">Fund Transfer</div>
+        <p class="section-sub">Send money securely via IMPS, NEFT, RTGS, or UPI</p>
+        <div class="dash-two-col">
+          <div class="card">
+            <div class="card-title">New Transfer</div>
+            <div class="transfer-form">
+              <div class="transfer-tabs">
+                <div class="ttab active" onclick="selectTab(this)">IMPS</div>
+                <div class="ttab" onclick="selectTab(this)">NEFT</div>
+                <div class="ttab" onclick="selectTab(this)">RTGS</div>
+                <div class="ttab" onclick="selectTab(this)">UPI</div>
+              </div>
+              <div>
+                <label class="form-label">Beneficiary Account Number</label>
+                <input type="text" class="form-input mono" id="benAcc" placeholder="Enter account number">
+              </div>
+              <div>
+                <label class="form-label">IFSC Code</label>
+                <input type="text" class="form-input mono" id="benIFSC" placeholder="e.g. HDFC0001234" maxlength="11">
+              </div>
+              <div>
+                <label class="form-label">Beneficiary Name</label>
+                <input type="text" class="form-input" id="benName" placeholder="Enter beneficiary name">
+              </div>
+              <div class="transfer-amount-wrap">
+                <label class="form-label">Amount (₹)</label>
+                <div style="position:relative;margin-top:8px;">
+                  <span class="currency-prefix">₹</span>
+                  <input type="number" class="form-input amount-input" id="txnAmt" placeholder="0.00">
+                </div>
+              </div>
+              <div>
+                <label class="form-label">Remarks (optional)</label>
+                <input type="text" class="form-input" placeholder="Payment reference / note">
+              </div>
+              <button class="btn-primary" onclick="doTransfer()">Proceed to Confirm →</button>
+              <button class="btn-success" id="confirmBtn" onclick="confirmTransfer()">✓ Confirm & Transfer</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="card">
+              <div class="card-title">Saved Beneficiaries</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg);border-radius:10px;cursor:pointer;" onclick="fillBene('Priya Sharma','SBIN0003456')">
+                  <div style="width:36px;height:36px;border-radius:50%;background:rgba(26,53,96,0.12);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--navy);">PS</div>
+                  <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Priya Sharma</div><div style="font-size:12px;color:var(--muted);font-family:var(--font-mono);">•••• 2291 · SBI</div></div>
+                  <span style="font-size:12px;color:var(--teal);">Use →</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg);border-radius:10px;cursor:pointer;" onclick="fillBene('Arjun Mehta','HDFC0007821')">
+                  <div style="width:36px;height:36px;border-radius:50%;background:rgba(26,138,122,0.12);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--teal);">AM</div>
+                  <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Arjun Mehta</div><div style="font-size:12px;color:var(--muted);font-family:var(--font-mono);">•••• 5549 · HDFC</div></div>
+                  <span style="font-size:12px;color:var(--teal);">Use →</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg);border-radius:10px;cursor:pointer;" onclick="fillBene('Mom — Home','ICIC0001234')">
+                  <div style="width:36px;height:36px;border-radius:50%;background:rgba(200,151,58,0.15);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#a06a14;">MH</div>
+                  <div style="flex:1;"><div style="font-size:13px;font-weight:600;">Mom — Home</div><div style="font-size:12px;color:var(--muted);font-family:var(--font-mono);">•••• 8823 · ICICI</div></div>
+                  <span style="font-size:12px;color:var(--teal);">Use →</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="background:rgba(26,53,96,0.04);">
+              <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:12px;">Transfer Limits Today</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:13px;">
+                  <span style="color:var(--muted);">IMPS Used</span><span style="font-weight:600;">₹10,000 / ₹2,00,000</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:5%;"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:6px;">
+                  <span style="color:var(--muted);">NEFT Used</span><span style="font-weight:600;">₹0 / ₹10,00,000</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--gold);"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BILLS -->
+      <section id="sec-bills" class="dash-section">
+        <div class="section-heading">Bill Payments</div>
+        <p class="section-sub">Pay utility bills, subscriptions, and more</p>
+        <div class="card">
+          <div class="card-title">Select Category</div>
+          <div class="bill-grid">
+            <div class="bill-cat selected" onclick="selectBill(this)"><div class="bill-cat-icon">⚡</div><div class="bill-cat-label">Electricity</div></div>
+            <div class="bill-cat" onclick="selectBill(this)"><div class="bill-cat-icon">💧</div><div class="bill-cat-label">Water</div></div>
+            <div class="bill-cat" onclick="selectBill(this)"><div class="bill-cat-icon">🔥</div><div class="bill-cat-label">Gas / LPG</div></div>
+            <div class="bill-cat" onclick="selectBill(this)"><div class="bill-cat-icon">📡</div><div class="bill-cat-label">Broadband</div></div>
+            <div class="bill-cat" onclick="selectBill(this)"><div class="bill-cat-icon">📺</div><div class="bill-cat-label">DTH / Cable</div></div>
+            <div class="bill-cat" onclick="selectBill(this)"><div class="bill-cat-icon">🏢</div><div class="bill-cat-label">Municipality</div></div>
+            <div class="bill-cat" onclick="selectBill(this)"><div class="bill-cat-icon">📱</div><div class="bill-cat-label">Postpaid</div></div>
+            <div class="bill-cat" onclick="selectBill(this)"><div class="bill-cat-icon">🎬</div><div class="bill-cat-label">OTT / Streaming</div></div>
+            <div class="bill-cat" onclick="selectBill(this)"><div class="bill-cat-icon">🎓</div><div class="bill-cat-label">Education Fee</div></div>
+          </div>
+        </div>
+        <div class="dash-two-col">
+          <div class="card">
+            <div class="card-title">Bill Details</div>
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div><label class="form-label">Service Provider</label>
+                <select class="form-input">
+                  <option>BESCOM (Bangalore)</option>
+                  <option>MSEDCL (Maharashtra)</option>
+                  <option>TSSPDCL (Telangana)</option>
+                  <option>BSES Rajdhani (Delhi)</option>
+                </select>
+              </div>
+              <div><label class="form-label">Consumer / Account Number</label>
+                <input type="text" class="form-input mono" placeholder="Enter consumer number">
+              </div>
+              <button class="btn-primary" style="width:100%" onclick="fetchBill()">Fetch Bill →</button>
+              <div id="billDetails" style="display:none;padding:16px;background:rgba(26,138,122,0.08);border-radius:12px;border:1px solid rgba(26,138,122,0.2);">
+                <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                  <span style="color:var(--muted);font-size:13px;">Bill Amount</span>
+                  <span style="font-weight:700;font-size:18px;color:var(--navy);">₹1,820.00</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                  <span style="color:var(--muted);font-size:13px;">Due Date</span>
+                  <span style="font-size:13px;font-weight:500;color:var(--red);">10 May 2026</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
+                  <span style="color:var(--muted);font-size:13px;">Consumer Name</span>
+                  <span style="font-size:13px;font-weight:500;">Rahul Kumar</span>
+                </div>
+                <button class="btn-primary" style="width:100%" onclick="payBill()">Pay ₹1,820 Now →</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Bill Payment History</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--bg);border-radius:10px;">
+                <div><div style="font-size:13px;font-weight:600;">BESCOM Electricity</div><div style="font-size:12px;color:var(--muted);">28 Apr 2026</div></div>
+                <div style="text-align:right;"><div style="font-size:13px;font-weight:600;color:var(--red);">₹1,820</div><span class="badge badge-success">Paid</span></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--bg);border-radius:10px;">
+                <div><div style="font-size:13px;font-weight:600;">Airtel Broadband</div><div style="font-size:12px;color:var(--muted);">25 Apr 2026</div></div>
+                <div style="text-align:right;"><div style="font-size:13px;font-weight:600;color:var(--red);">₹999</div><span class="badge badge-success">Paid</span></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--bg);border-radius:10px;">
+                <div><div style="font-size:13px;font-weight:600;">Netflix Subscription</div><div style="font-size:12px;color:var(--muted);">20 Apr 2026</div></div>
+                <div style="text-align:right;"><div style="font-size:13px;font-weight:600;color:var(--red);">₹649</div><span class="badge badge-success">Paid</span></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--bg);border-radius:10px;">
+                <div><div style="font-size:13px;font-weight:600;">Gas Cylinder (IGL)</div><div style="font-size:12px;color:var(--muted);">Due: 15 May 2026</div></div>
+                <div style="text-align:right;"><div style="font-size:13px;font-weight:600;color:var(--navy);">₹850</div><span class="badge badge-pending">Pending</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATEMENT -->
+      <section id="sec-statement" class="dash-section">
+        <div class="section-heading">Account Statement</div>
+        <p class="section-sub">View and download your transaction history</p>
+        <div class="card">
+          <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:20px;">
+            <div><label class="form-label">From Date</label><input type="date" class="form-input" value="2026-04-01" style="width:160px;"></div>
+            <div><label class="form-label">To Date</label><input type="date" class="form-input" value="2026-05-03" style="width:160px;"></div>
+            <div><label class="form-label">Account</label>
+              <select class="form-input" style="width:200px;">
+                <option>Savings •••• 4782</option><option>Current •••• 9134</option>
+              </select>
+            </div>
+            <button class="btn-primary" style="padding:11px 20px;" onclick="showToast('Statement generated', 'success')">View Statement</button>
+            <button style="padding:11px 20px;border-radius:10px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-family:var(--font-main);font-size:14px;" onclick="showToast('Statement downloaded as PDF', 'success')">⬇ Download PDF</button>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="stmt-table">
+              <thead>
+                <tr>
+                  <th>Date</th><th>Description</th><th>Reference</th>
+                  <th>Type</th><th>Amount</th><th>Balance</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>02 May 2026</td><td>Salary — Infosys Ltd</td><td style="font-family:var(--font-mono);font-size:12px;">NEFT20260502</td><td><span class="badge badge-success">Credit</span></td><td style="color:var(--green);font-weight:600;">+₹75,000</td><td style="font-family:var(--font-mono);">₹2,84,350</td><td><span class="badge badge-success">Success</span></td></tr>
+                <tr><td>01 May 2026</td><td>Amazon India</td><td style="font-family:var(--font-mono);font-size:12px;">POS20260501A</td><td><span class="badge badge-failed">Debit</span></td><td style="color:var(--red);font-weight:600;">−₹3,499</td><td style="font-family:var(--font-mono);">₹2,09,350</td><td><span class="badge badge-success">Success</span></td></tr>
+                <tr><td>30 Apr 2026</td><td>Transfer to Priya Sharma</td><td style="font-family:var(--font-mono);font-size:12px;">IMPS20260430</td><td><span class="badge badge-failed">Debit</span></td><td style="color:var(--red);font-weight:600;">−₹10,000</td><td style="font-family:var(--font-mono);">₹2,12,849</td><td><span class="badge badge-success">Success</span></td></tr>
+                <tr><td>28 Apr 2026</td><td>BESCOM Electricity Bill</td><td style="font-family:var(--font-mono);font-size:12px;">BILL20260428</td><td><span class="badge badge-failed">Debit</span></td><td style="color:var(--red);font-weight:600;">−₹1,820</td><td style="font-family:var(--font-mono);">₹2,22,849</td><td><span class="badge badge-success">Success</span></td></tr>
+                <tr><td>25 Apr 2026</td><td>FD Interest Credit</td><td style="font-family:var(--font-mono);font-size:12px;">FD20260425I</td><td><span class="badge badge-success">Credit</span></td><td style="color:var(--green);font-weight:600;">+₹2,350</td><td style="font-family:var(--font-mono);">₹2,24,669</td><td><span class="badge badge-success">Success</span></td></tr>
+                <tr><td>24 Apr 2026</td><td>Swiggy Food Order</td><td style="font-family:var(--font-mono);font-size:12px;">UPI20260424S</td><td><span class="badge badge-failed">Debit</span></td><td style="color:var(--red);font-weight:600;">−₹485</td><td style="font-family:var(--font-mono);">₹2,22,319</td><td><span class="badge badge-success">Success</span></td></tr>
+                <tr><td>22 Apr 2026</td><td>Zomato Order</td><td style="font-family:var(--font-mono);font-size:12px;">UPI20260422Z</td><td><span class="badge badge-failed">Debit</span></td><td style="color:var(--red);font-weight:600;">−₹320</td><td style="font-family:var(--font-mono);">₹2,22,804</td><td><span class="badge badge-failed">Failed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARDS -->
+      <section id="sec-cards" class="dash-section">
+        <div class="section-heading">My Cards</div>
+        <p class="section-sub">Manage your debit and credit cards</p>
+        <div class="dash-two-col">
+          <div>
+            <div class="virtual-card">
+              <div class="vc-pattern"></div><div class="vc-pattern2"></div>
+              <div class="vc-top"><div class="vc-bank">NexBank</div><div class="vc-chip">💳</div></div>
+              <div class="vc-number">4782 •••• •••• 3421</div>
+              <div class="vc-bottom">
+                <div><div class="vc-label">Card Holder</div><div class="vc-val">RAHUL KUMAR</div></div>
+                <div><div class="vc-label">Valid Thru</div><div class="vc-val">09/28</div></div>
+                <div><div class="vc-label">Type</div><div class="vc-val">Platinum</div></div>
+                <div class="vc-network">🔵</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Card Controls</div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:10px;">
+                  <div><div style="font-size:13px;font-weight:600;">Online Transactions</div><div style="font-size:12px;color:var(--muted);">E-commerce, UPI, etc.</div></div>
+                  <div style="width:44px;height:24px;border-radius:12px;background:var(--green);cursor:pointer;position:relative;"><div style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;"></div></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:10px;">
+                  <div><div style="font-size:13px;font-weight:600;">International Transactions</div><div style="font-size:12px;color:var(--muted);">Foreign currency spends</div></div>
+                  <div style="width:44px;height:24px;border-radius:12px;background:#ccc;cursor:pointer;position:relative;" onclick="showToast('International transactions enabled', 'success')"><div style="position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;"></div></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:10px;">
+                  <div><div style="font-size:13px;font-weight:600;">Contactless / NFC</div><div style="font-size:12px;color:var(--muted);">Tap-to-pay at POS</div></div>
+                  <div style="width:44px;height:24px;border-radius:12px;background:var(--green);cursor:pointer;position:relative;"><div style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;"></div></div>
+                </div>
+                <button class="btn-primary" onclick="showToast('Card temporarily blocked. Contact bank to unblock.', 'error')" style="width:100%;background:linear-gradient(135deg,#a93226,#c0392b);">🔒 Temporarily Block Card</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Spending Summary (May 2026)</div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;">🛒 Shopping</span>
+                <div style="flex:1;margin:0 12px;"><div class="progress-bar"><div class="progress-fill" style="width:65%;"></div></div></div>
+                <span style="font-size:13px;font-weight:600;">₹8,420</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;">🍽 Food & Dining</span>
+                <div style="flex:1;margin:0 12px;"><div class="progress-bar"><div class="progress-fill" style="width:45%;background:var(--gold);"></div></div></div>
+                <span style="font-size:13px;font-weight:600;">₹5,800</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;">⚡ Utilities</span>
+                <div style="flex:1;margin:0 12px;"><div class="progress-bar"><div class="progress-fill" style="width:30%;background:#a93226;"></div></div></div>
+                <span style="font-size:13px;font-weight:600;">₹3,820</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;">🚗 Transport</span>
+                <div style="flex:1;margin:0 12px;"><div class="progress-bar"><div class="progress-fill" style="width:20%;background:var(--teal2);"></div></div></div>
+                <span style="font-size:13px;font-weight:600;">₹2,540</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:13px;">🎬 Entertainment</span>
+                <div style="flex:1;margin:0 12px;"><div class="progress-bar"><div class="progress-fill" style="width:12%;background:#8e44ad;"></div></div></div>
+                <span style="font-size:13px;font-weight:600;">₹1,600</span>
+              </div>
+            </div>
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:14px;font-weight:600;">
+              <span>Total Spend (May)</span><span style="color:var(--navy);">₹22,180</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOANS -->
+      <section id="sec-loans" class="dash-section">
+        <div class="section-heading">My Loans</div>
+        <p class="section-sub">Track and manage your loan accounts</p>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="loan-card">
+            <div class="loan-icon">🏠</div>
+            <div class="loan-info">
+              <div class="loan-name">Home Loan</div>
+              <div class="loan-detail">Sanctioned: ₹35,00,000 · Rate: 8.65% p.a. · Tenure: 240 months</div>
+              <div class="loan-progress">
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px;"><span>Paid: ₹8,75,000</span><span>Outstanding: ₹26,25,000</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:25%;"></div></div>
+              </div>
+            </div>
+            <div class="loan-amount">
+              <div class="loan-emi">₹31,250</div>
+              <div class="loan-emi-label">Monthly EMI</div>
+              <div style="margin-top:8px;"><span class="badge badge-pending">Next: 10 May</span></div>
+            </div>
+          </div>
+          <div class="loan-card">
+            <div class="loan-icon">🚗</div>
+            <div class="loan-info">
+              <div class="loan-name">Car Loan</div>
+              <div class="loan-detail">Sanctioned: ₹8,00,000 · Rate: 9.25% p.a. · Tenure: 60 months</div>
+              <div class="loan-progress">
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px;"><span>Paid: ₹4,80,000</span><span>Outstanding: ₹3,20,000</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:60%;"></div></div>
+              </div>
+            </div>
+            <div class="loan-amount">
+              <div class="loan-emi">₹16,582</div>
+              <div class="loan-emi-label">Monthly EMI</div>
+              <div style="margin-top:8px;"><span class="badge badge-success">Paid May</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:8px;">
+          <div class="card-title">Apply for New Loan</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+            <div class="bill-cat" onclick="showToast('Loan application form opened', 'success')"><div class="bill-cat-icon">🏠</div><div class="bill-cat-label">Home Loan</div></div>
+            <div class="bill-cat" onclick="showToast('Loan application form opened', 'success')"><div class="bill-cat-icon">🚗</div><div class="bill-cat-label">Car Loan</div></div>
+            <div class="bill-cat" onclick="showToast('Loan application form opened', 'success')"><div class="bill-cat-icon">💼</div><div class="bill-cat-label">Personal Loan</div></div>
+            <div class="bill-cat" onclick="showToast('Loan application form opened', 'success')"><div class="bill-cat-icon">🎓</div><div class="bill-cat-label">Education Loan</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FDs -->
+      <section id="sec-fd" class="dash-section">
+        <div class="section-heading">Fixed Deposits</div>
+        <p class="section-sub">Earn up to 7.5% p.a. with NexBank FDs</p>
+        <div class="fd-grid">
+          <div class="fd-card">
+            <div class="fd-icon">📈</div>
+            <div class="fd-amount">₹1,00,000</div>
+            <div class="fd-rate">7.25% p.a.</div>
+            <div class="fd-meta">1 Year · Opened 15 May 2025</div>
+            <div class="fd-mature">Matures: 15 May 2026</div>
+            <div style="margin-top:12px;font-size:12px;color:var(--teal);">Maturity: ₹1,07,379</div>
+          </div>
+          <div class="fd-card">
+            <div class="fd-icon">💰</div>
+            <div class="fd-amount">₹50,000</div>
+            <div class="fd-rate">7.50% p.a.</div>
+            <div class="fd-meta">2 Years · Opened 1 Jan 2025</div>
+            <div class="fd-mature">Matures: 1 Jan 2027</div>
+            <div style="margin-top:12px;font-size:12px;color:var(--teal);">Maturity: ₹57,812</div>
+          </div>
+          <div class="fd-card" style="border:2px dashed var(--border);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;min-height:160px;" onclick="showToast('New FD application opened', 'success')">
+            <div style="font-size:36px;margin-bottom:8px;">➕</div>
+            <div style="font-size:14px;font-weight:600;color:var(--navy);">Open New FD</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">Starting from ₹1,000</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECHARGE -->
+      <section id="sec-recharge" class="dash-section">
+        <div class="section-heading">Mobile Recharge</div>
+        <p class="section-sub">Prepaid recharge and postpaid bill payment</p>
+        <div class="dash-two-col">
+          <div class="card">
+            <div class="transfer-form">
+              <div><label class="form-label">Mobile Number</label><input type="text" class="form-input mono" placeholder="10-digit mobile number" maxlength="10"></div>
+              <div><label class="form-label">Operator</label>
+                <select class="form-input"><option>Airtel</option><option>Jio</option><option>Vi (Vodafone Idea)</option><option>BSNL</option></select>
+              </div>
+              <div><label class="form-label">Circle</label>
+                <select class="form-input"><option>Gujarat</option><option>Maharashtra</option><option>Karnataka</option><option>Delhi</option></select>
+              </div>
+              <div><label class="form-label">Amount (₹)</label>
+                <input type="number" class="form-input" placeholder="e.g. 299">
+              </div>
+              <button class="btn-primary" onclick="showToast('✓ Recharge of ₹299 successful!', 'success')">Recharge Now →</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Popular Plans</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:10px;cursor:pointer;" onclick="showToast('Plan selected: ₹299', 'success')">
+                <div><div style="font-size:13px;font-weight:600;">₹299 — 28 Days</div><div style="font-size:12px;color:var(--muted);">2GB/day · Unlimited calls · 100 SMS/day</div></div>
+                <span style="font-size:12px;color:var(--teal);font-weight:600;">Select</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:10px;cursor:pointer;" onclick="showToast('Plan selected: ₹599', 'success')">
+                <div><div style="font-size:13px;font-weight:600;">₹599 — 84 Days</div><div style="font-size:12px;color:var(--muted);">2GB/day · Unlimited calls · 100 SMS/day</div></div>
+                <span style="font-size:12px;color:var(--teal);font-weight:600;">Select</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg);border-radius:10px;cursor:pointer;" onclick="showToast('Plan selected: ₹999', 'success')">
+                <div><div style="font-size:13px;font-weight:600;">₹999 — 90 Days</div><div style="font-size:12px;color:var(--muted);">3GB/day · Unlimited calls + Disney+ Hotstar</div></div>
+                <span style="font-size:12px;color:var(--gold);font-weight:600;">⭐ Popular</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSURANCE -->
+      <section id="sec-insurance" class="dash-section">
+        <div class="section-heading">Insurance</div>
+        <p class="section-sub">Protect what matters most</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+          <div class="card" style="text-align:center;">
+            <div style="font-size:48px;margin-bottom:12px;">🏥</div>
+            <div style="font-weight:700;font-size:16px;color:var(--navy);margin-bottom:6px;">Health Insurance</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">Cover: ₹5,00,000 · Premium: ₹8,500/yr</div>
+            <span class="badge badge-success">Active</span>
+            <button class="btn-primary" style="width:100%;margin-top:14px;" onclick="showToast('Policy details opened', 'success')">View Policy</button>
+          </div>
+          <div class="card" style="text-align:center;">
+            <div style="font-size:48px;margin-bottom:12px;">🚗</div>
+            <div style="font-weight:700;font-size:16px;color:var(--navy);margin-bottom:6px;">Car Insurance</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">Comprehensive · Premium: ₹12,400/yr</div>
+            <span class="badge badge-pending">Renews Jun 2026</span>
+            <button class="btn-primary" style="width:100%;margin-top:14px;" onclick="showToast('Renewal initiated', 'success')">Renew Now</button>
+          </div>
+          <div class="card" style="text-align:center;border:2px dashed var(--border);background:var(--bg);">
+            <div style="font-size:48px;margin-bottom:12px;">🛡</div>
+            <div style="font-weight:700;font-size:16px;color:var(--navy);margin-bottom:6px;">Life Insurance</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">Get covered from ₹500/month</div>
+            <button class="btn-primary" style="width:100%;" onclick="showToast('Life insurance enquiry submitted', 'success')">Get Quote</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="sec-profile" class="dash-section">
+        <div class="section-heading">My Profile</div>
+        <p class="section-sub">View and update your personal information</p>
+        <div class="card">
+          <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">RK</div>
+            <div>
+              <div class="profile-name" id="profileName">Rahul Kumar</div>
+              <div class="profile-id" id="profileCustId">Customer ID: NB0001234567</div>
+              <div class="profile-kyc"><span>✓</span> KYC Verified · Aadhaar &amp; PAN linked</div>
+            </div>
+          </div>
+          <div class="profile-fields">
+            <div class="profile-field"><label>Full Name</label><div class="field-val" id="pfName">Rahul Kumar</div></div>
+            <div class="profile-field"><label>Date of Birth</label><div class="field-val">14 March 1992</div></div>
+            <div class="profile-field"><label>Mobile Number</label><div class="field-val">+91 98765 43210</div></div>
+            <div class="profile-field"><label>Email Address</label><div class="field-val" id="pfEmail">rahul.kumar@gmail.com</div></div>
+            <div class="profile-field"><label>PAN Number</label><div class="field-val">ABCPK1234F</div></div>
+            <div class="profile-field"><label>Aadhaar (Masked)</label><div class="field-val">XXXX XXXX 5678</div></div>
+            <div class="profile-field" style="grid-column:1/-1;"><label>Registered Address</label><div class="field-val">42, MG Road, Bengaluru, Karnataka — 560001</div></div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:12px;">
+            <button class="btn-primary" onclick="showToast('Profile update request submitted', 'success')">✏ Update Profile</button>
+            <button style="padding:11px 20px;border-radius:10px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-family:var(--font-main);font-size:14px;" onclick="showToast('Nominee details updated', 'success')">👥 Manage Nominees</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECURITY -->
+      <section id="sec-security" class="dash-section">
+        <div class="section-heading">Security Settings</div>
+        <p class="section-sub">Keep your account safe</p>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card">
+            <div class="card-title">Change Password</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <div><label class="form-label">Current Password</label><input type="password" class="form-input" placeholder="••••••••"></div>
+              <div></div>
+              <div><label class="form-label">New Password</label><input type="password" class="form-input" placeholder="Min 8 characters"></div>
+              <div><label class="form-label">Confirm New Password</label><input type="password" class="form-input" placeholder="Re-enter new password"></div>
+            </div>
+            <button class="btn-primary" style="margin-top:16px;" onclick="showToast('Password changed successfully', 'success')">Update Password</button>
+          </div>
+          <div class="card">
+            <div class="card-title">Two-Factor Authentication</div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg);border-radius:12px;">
+                <div><div style="font-size:14px;font-weight:600;">OTP via SMS</div><div style="font-size:12px;color:var(--muted);">Receive OTP on +91 98765 43210</div></div>
+                <div style="width:44px;height:24px;border-radius:12px;background:var(--green);cursor:pointer;position:relative;"><div style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;"></div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg);border-radius:12px;">
+                <div><div style="font-size:14px;font-weight:600;">OTP via Email</div><div style="font-size:12px;color:var(--muted);">rahul.kumar@gmail.com</div></div>
+                <div style="width:44px;height:24px;border-radius:12px;background:var(--green);cursor:pointer;position:relative;"><div style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;"></div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg);border-radius:12px;">
+                <div><div style="font-size:14px;font-weight:600;">Biometric Login</div><div style="font-size:12px;color:var(--muted);">Fingerprint / Face ID for mobile app</div></div>
+                <div style="width:44px;height:24px;border-radius:12px;background:#ccc;cursor:pointer;position:relative;" onclick="showToast('Biometric enabled on this device', 'success')"><div style="position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Login History</div>
+            <table class="stmt-table">
+              <thead><tr><th>Date & Time</th><th>Device</th><th>IP Address</th><th>Location</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>03 May 2026 09:12</td><td>Chrome / Windows</td><td>103.21.54.88</td><td>Bengaluru, IN</td><td><span class="badge badge-success">Success</span></td></tr>
+                <tr><td>02 May 2026 21:45</td><td>Mobile App / Android</td><td>49.32.11.200</td><td>Bengaluru, IN</td><td><span class="badge badge-success">Success</span></td></tr>
+                <tr><td>01 May 2026 11:30</td><td>Safari / iPhone</td><td>103.21.54.88</td><td>Bengaluru, IN</td><td><span class="badge badge-success">Success</span></td></tr>
+                <tr><td>29 Apr 2026 08:15</td><td>Unknown Device</td><td>178.62.0.1</td><td>London, UK</td><td><span class="badge badge-failed">Blocked</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span id="toastIcon">✓</span>
+  <span id="toastMsg">Action successful</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
